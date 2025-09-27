@@ -1,0 +1,80 @@
+@startuml
+skinparam handwritten true
+skinparam style strict
+skinparam classAttributeIconSize 0
+
+title Diagrama de Clases: Proyecto Olimpiadas
+
+package "com.olimpiadas" {
+
+    package "main" {
+        class Main
+        class MenuAtletas
+        class MenuEstadisticas
+        class MenuPlanilla
+    }
+
+    package "modelos" {
+        class Atleta
+        class PagoPlanilla
+        class SesionEntrenamiento
+    }
+
+    package "servicios" {
+        class FabricaGestores
+        class EstadisticaAtleta
+        class CalculadoraEstadistica
+        interface Estadistica
+        interface PersistenciaDatos
+
+        package "planilla" {
+            interface ReglaBonificacion << Strategy >>
+            class CalculadoraPago << Context >>
+            class BonifMejorMarca implements ReglaBonificacion
+            class BonifEntrenamientos implements ReglaBonificacion
+            class BonifInternacional implements ReglaBonificacion
+        }
+
+        package "persistencia" {
+            class GestorBaseDatos implements PersistenciaDatos
+            class GestorJson implements PersistenciaDatos
+            class GestorCSV implements PersistenciaDatos
+        }
+
+        EstadisticaAtleta .up.|> Estadistica
+        CalculadoraEstadistica .up.|> Estadistica
+
+        BonifMejorMarca .up.|> ReglaBonificacion
+        BonifEntrenamientos .up.|> ReglaBonificacion
+        BonifInternacional .up.|> ReglaBonificacion
+
+        GestorBaseDatos .up.|> PersistenciaDatos
+        GestorJson .up.|> PersistenciaDatos
+        GestorCSV .up.|> PersistenciaDatos
+    }
+}
+
+Main ..> MenuAtletas
+Main ..> MenuEstadisticas
+Main ..> MenuPlanilla
+Main ..> FabricaGestores
+Main ..> GestorBaseDatos
+
+MenuAtletas ..> Atleta
+MenuEstadisticas ..> Atleta
+MenuEstadisticas ..> CalculadoraEstadistica
+MenuPlanilla ..> Atleta
+MenuPlanilla ..> CalculadoraPago
+
+CalculadoraPago ..> Atleta
+CalculadoraPago "1" *-- "*" ReglaBonificacion : usa
+
+BonifMejorMarca ..> CalculadoraEstadistica : requiere
+BonifMejorMarca ..> Atleta
+BonifEntrenamientos ..> Atleta
+BonifInternacional ..> Atleta
+
+Atleta "1" -- "*" SesionEntrenamiento : tiene
+Atleta "1" -- "*" PagoPlanilla : registra
+
+@enduml

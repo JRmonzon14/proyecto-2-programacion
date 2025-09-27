@@ -1,0 +1,79 @@
+@startuml
+
+package "main" {
+  class Main
+  class MenuAtletas
+  class MenuEstadisticas
+  class MenuPlanilla
+}
+
+package "modelos" {
+  class Atleta {
+    - id: String
+    - nombre: String
+    - disciplina: String
+    - mejorMarca: double
+    - esInternacional: boolean
+  }
+
+  class PagoPlanilla {
+    - idAtleta: String
+    - montoBase: double
+    - bonificaciones: double
+    - total: double
+  }
+
+  class SesionEntrenamiento {
+    - idAtleta: String
+    - fecha: Date
+    - duracion: int
+  }
+}
+
+package "persistencia" {
+  interface PersistenciaDatos
+  class GestorBaseDatos
+  class GestorCSV
+  class GestorJson
+}
+
+package "planilla" {
+  class CalculadoraPago
+  abstract class ReglaBonificacion
+  class BonifEntrenamientos
+  class BonifInternacional
+  class BonifMejorMarca
+  class CalculadoraEstadistica
+  class EstadisticaAtleta
+  class FabricaGestores
+}
+
+' Relaciones principales
+Atleta "1" --o{ "many" SesionEntrenamiento
+Atleta "1" --o{ "many" PagoPlanilla
+Atleta "1" -- "1" EstadisticaAtleta
+
+' Herencia
+ReglaBonificacion <|-- BonifEntrenamientos
+ReglaBonificacion <|-- BonifInternacional
+ReglaBonificacion <|-- BonifMejorMarca
+
+' Implementación
+PersistenciaDatos <|.. GestorBaseDatos
+PersistenciaDatos <|.. GestorCSV
+PersistenciaDatos <|.. GestorJson
+
+' Relaciones de uso
+CalculadoraPago --> ReglaBonificacion
+CalculadoraPago --> Atleta
+CalculadoraPago --> PagoPlanilla
+CalculadoraEstadistica --> Atleta
+CalculadoraEstadistica --> EstadisticaAtleta
+
+MenuAtletas --> Atleta
+MenuEstadisticas --> CalculadoraEstadistica
+MenuPlanilla --> CalculadoraPago
+
+FabricaGestores --> PersistenciaDatos
+
+@enduml

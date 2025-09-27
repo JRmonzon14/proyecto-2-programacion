@@ -1,0 +1,115 @@
+[
+  {
+    "atleta": {
+      "nombre": "diego",
+      "edad": 20,
+      "disciplina": "Peso Muerto",
+      "departamento": "quiche",
+      "nacionalidad": "gua",
+      "fechaIngreso": "2025-09-25",
+      "historial": [
+        {
+          "fecha": "2025-09-25",
+          "tipoEntrenamiento": "fuerza",
+          "rendimiento": 50.0,
+          "ubicacion": "internacional",
+          "paisExtranjero": " (Ingrese País): "
+        }
+      ]
+    },
+    "pagos": [
+      {
+        "nombreAtleta": "diego",
+        "fechaPago": "2025-09-27",
+        "montoBase": 100.0,
+        "bonificacionInternacional": 0.0,
+        "bonificacionMejorMarca": 0.0,
+        "montoTotal": 100.0
+      }
+    ]
+  },
+  {
+    "atleta": {
+      "nombre": "pedro",
+      "edad": 18,
+      "disciplina": "fuerza",
+      "departamento": "quiche",
+      "nacionalidad": "gua",
+      "fechaIngreso": "2025-09-25",
+      "historial": [
+        {
+          "fecha": "2025-09-25",
+          "tipoEntrenamiento": "fuerza",
+          "rendimiento": 20.0,
+          "ubicacion": "nacional",
+          "paisExtranjero": "N/A"
+        },
+        {
+          "fecha": "2025-09-26",
+          "tipoEntrenamiento": "fuerza",
+          "rendimiento": 30.0,
+          "ubicacion": "nacional",
+          "paisExtranjero": "N/A"
+        }
+      ]
+    },
+    "pagos": [
+      {
+        "nombreAtleta": "pedro",
+        "fechaPago": "2025-09-25",
+        "montoBase": 200.0,
+        "bonificacionInternacional": 0.0,
+        "bonificacionMejorMarca": 0.0,
+        "montoTotal": 200.0
+      },
+      {
+        "nombreAtleta": "pedro",
+        "fechaPago": "2025-09-25",
+        "montoBase": 200.0,
+        "bonificacionInternacional": 0.0,
+        "bonificacionMejorMarca": 0.0,
+        "montoTotal": 200.0
+      }
+    ]
+  },
+  {
+    "atleta": {
+      "nombre": "luis",
+      "edad": 18,
+      "disciplina": "atletismo",
+      "departamento": "quiche",
+      "nacionalidad": "guatemala",
+      "fechaIngreso": "2025-09-27",
+      "historial": [
+        {
+          "fecha": "2025-09-27",
+          "tipoEntrenamiento": "velocidad",
+          "rendimiento": 20.0,
+          "ubicacion": "Extranjero",
+          "paisExtranjero": "Venezuela"
+        }
+      ]
+    },
+    "pagos": []
+  },
+  {
+    "atleta": {
+      "nombre": "jojosue",
+      "edad": 19,
+      "disciplina": "Atletismo",
+      "departamento": "quiche",
+      "nacionalidad": "guate",
+      "fechaIngreso": "2025-09-25",
+      "historial": [
+        {
+          "fecha": "2025-09-25",
+          "tipoEntrenamiento": "fuerza",
+          "rendimiento": 6.0,
+          "ubicacion": "internacional",
+          "paisExtranjero": " (Ingrese País): "
+        }
+      ]
+    },
+    "pagos": []
+  }
+]
